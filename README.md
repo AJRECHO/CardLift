@@ -5,107 +5,110 @@
 <h1 align="center">CardLift</h1>
 
 <p align="center">
-  <b>Apple Wallet Card Face Extractor for Windows (iOS 18+, No Jailbreak Required)</b><br>
-  <sub>Native Windows client written in Rust · Powered by the <code>airlift</code> AirTraffic sync route</sub><br>
-  <sub>无需越狱，在 Windows 上一键扫描并提取 iPhone Apple Wallet 钱包高清卡面图片（PNG / JPG / PDF）</sub>
+  <b>无需越狱的 Windows Apple Wallet 卡面提取工具（支持 iOS 18+）</b><br>
+  <sub>Rust 原生轻量客户端 · 基于 <code>airlift</code> AirTraffic 同步通道</sub>
+</p>
+
+<p align="center">
+  <b>简体中文</b> · <a href="README.en.md">English</a>
 </p>
 
 ---
 
-## Compatibility
+## 系统兼容性
 
-| iOS Version | Status | Notes |
+| iOS 版本 | 支持状态 | 说明 |
 | :--- | :--- | :--- |
-| **iOS 18.0 – 27.0.1** | ✅ Supported | Full support for Wallet card scanning and artwork extraction |
-| **iOS 27.2 beta 1 – beta 2** | ✅ Supported | Working |
-| **iOS 27.2 beta 3+** | ❌ Patched | Apple patched the underlying `airlift` AirTraffic exploit; extraction will not work |
+| **iOS 18.0 – 27.0.1** | ✅ 支持 | 完整支持钱包卡片扫描与高清卡面提取 |
+| **iOS 27.2 beta 1 – beta 2** | ✅ 支持 | 正常可用 |
+| **iOS 27.2 beta 3+** | ❌ 已修复 | Apple 在 beta 3 修补了底层 `airlift` AirTraffic 通道，无法提取 |
 
 > [!IMPORTANT]
-> Do not update to **iOS 27.2 beta 3 or newer** if you want to continue using CardLift. The underlying AirTraffic sync exploit was patched by Apple in beta 3.
+> 如果你需要继续使用 CardLift，请**不要升级到 iOS 27.2 beta 3 及更高版本**。Apple 已在 beta 3 中修补了底层 AirTraffic 同步通道。
 
 ---
 
-## Features
+## 主要特性
 
-- 🖼️ **High-Res Card Face Export:** Save Apple Wallet card artwork as **PNG** (highest available resolution), **JPG** (quality 92), or **PDF**.
-- 📡 **Real-Time Card Detection:** Click **Start Scan**, open Apple Wallet on your iPhone, and tap any card to capture its hash automatically via `syslog_relay`.
-- 📝 **Scanned Card History & Notes:** Captured cards and custom notes are saved locally (`%LOCALAPPDATA%\CardLift\cards.json`) and shown in the card dropdown.
-- 📁 **One-Click Save Folder & Format:** Defaults to your `Downloads` folder with **PNG / JPG / PDF** quick-switch pills (clear the folder field to pick a path each time).
-- 📶 **USB & WiFi Transport:** Scan card events and extract artwork over USB or a paired local WiFi connection.
-- 🎨 **Light, Dark & System Themes:** Fresh sky-blue & white light theme, deep oceanic dark theme, and automatic Windows theme/titlebar sync.
-- 🌐 **English / 简体中文 UI:** Defaults to Simplified Chinese on first launch; switch anytime from the top bar.
-- ⚡ **100% Native & Lightweight:** Single standalone `CardLift.exe` (~7 MB) built with Rust + `egui`. No Python, no webview, no extra runtime.
-- 🔄 **Crash-Safe & Reversible:** Snapshots Books state and keeps a recovery journal so the original card file is safely written back after reading.
-
----
-
-## Requirements
-
-- **Windows 10 / 11 (64-bit)**
-- **Apple Mobile Device Support / 64-bit iTunes** (required for Apple device communication)
-- A **Lightning or USB-C cable** for initial trust and pairing
-- For **WiFi mode**, enable WiFi sync and keep both PC and iPhone on the **same local network**
+- 🖼️ **高清卡面导出**：支持将 Apple Wallet 卡片卡面导出为 **PNG**（自动读取最高分辨率）、**JPG**（质量 92）或 **PDF**。
+- 📡 **实时扫描卡片**：点击「开始扫描」后在 iPhone 钱包中点按卡片，通过 `syslog_relay` 实时捕获并自动填入卡片 Hash。
+- 📝 **已扫描列表与备注**：自动保存已扫描卡片与自定义备注（`%LOCALAPPDATA%\CardLift\cards.json`），方便后续在下拉框里直接识别与回选。
+- 📁 **一键保存路径与格式切换**：默认保存到系统 `Downloads`（下载）文件夹，支持 **PNG / JPG / PDF** 快捷切换（清空路径即可恢复每次弹窗选择）。
+- 📶 **支持 USB 与 Wi-Fi 连接**：可通过 USB 数据线或已配对的局域网 Wi-Fi 进行扫描和提取。
+- 🎨 **浅色 / 深色 / 跟随系统主题**：默认蓝白浅色界面，支持一键切换深海夜蓝深色模式或自动跟随 Windows 系统主题与标题栏配色。
+- 🌐 **中英双语界面**：首次启动默认简体中文，顶栏随时可切换 English 并记住选择。
+- ⚡ **原生轻量单文件**：基于 Rust + `egui` 构建，单个 `CardLift.exe`（约 7 MB），无需 Python、WebView 或额外运行库。
+- 🔄 **断连可恢复**：内置 Books 状态快照与恢复日志，读取完成后自动将原卡面写回原位。
 
 ---
 
-## Installation
+## 运行要求
 
-### Pre-built Executable
-1. Download **`CardLift.exe`** from [Releases](https://github.com/AJRECHO/CardLift/releases).
-2. Connect your iPhone via USB, unlock it, and tap **“Trust this Computer”** if prompted.
-3. Run **`CardLift.exe`**. Once WiFi sync is enabled, future sessions can run without a cable.
+- **Windows 10 / 11（64 位）**
+- **Apple Mobile Device Support / 64 位 iTunes**（用于与 iPhone 建立通信）
+- 首次信任与配对需要一根 **Lightning 或 USB-C 数据线**
+- 使用 **Wi-Fi 模式**需开启 Wi-Fi 同步，并保持电脑与 iPhone 处于**同一局域网**
 
 ---
 
-## WiFi Connection Setup
+## 安装与使用
 
-1. Connect your iPhone via **USB** for the initial pairing.
-2. In **Apple Devices** or **iTunes**, enable **Show this iPhone when on Wi-Fi** / **Sync with this iPhone over Wi-Fi**.
-3. Apply the setting, and keep both your iPhone and PC on the **same local network**.
-4. In CardLift, click **Refresh** and confirm the device lists a **WiFi** transport.
-5. Disconnect the USB cable, click **Refresh** again, and select **WiFi** (`WiFi only`). Use **Auto** (`Auto (USB preferred)`) if you want automatic fallback.
+### 直接运行预编译版
+1. 前往 [Releases](https://github.com/AJRECHO/CardLift/releases) 下载 **`CardLift.exe`**。
+2. 通过 USB 连接 iPhone，解锁手机，如弹出提示请点击**「信任此电脑」**。
+3. 双击运行 **`CardLift.exe`**。开启 Wi-Fi 同步后，后续使用可脱离数据线。
+
+---
+
+## Wi-Fi 连接设置
+
+1. 首次配对先通过 **USB** 将 iPhone 连接到电脑。
+2. 在 **Apple 设备（Apple Devices）** 或 **iTunes** 中，勾选**「通过 Wi-Fi 与此 iPhone 同步」**（Show this iPhone when on Wi-Fi / Sync with this iPhone over Wi-Fi）。
+3. 点击应用保存设置，并保持电脑与 iPhone 处于**同一局域网**下。
+4. 回到 CardLift 点击**「刷新」**，确认设备列表已显示 **WiFi** 连接方式。
+5. 拔掉数据线，再次点击**「刷新」**，并将连接方式选为**「WiFi」**（仅 WiFi）。如希望自动切换，可保持**「自动」**（优先 USB）。
 
 > [!NOTE]
-> When both USB and WiFi are available, **Auto** uses USB first and falls back to WiFi. To guarantee an end-to-end WiFi route, disconnect the USB cable, click **Refresh**, and select **WiFi only** — Apple's AirTraffic API selects its route by UDID rather than taking a transport parameter.
+> 当 USB 与 Wi-Fi 同时可用时，**自动**模式会优先走 USB，不可用时回退到 Wi-Fi。如需确保全程走 Wi-Fi 通道，请先拔掉 USB 数据线、点击**「刷新」**后再选择**「仅 WiFi」**——因为 Apple 的 AirTraffic API 按设备 UDID 自动选路，不接受手动指定传输方式。
 
 ---
 
-## How to Extract Wallet Card Artwork
+## 提取卡面步骤
 
-1. Connect your iPhone over **USB** or paired **WiFi** and keep it **unlocked**.
-2. Click **Start Scan**, then open **Apple Wallet** on your iPhone and tap the card you want — its hash is captured and filled in automatically. *(Optional: add a custom note and click **Save Note**, or pick a previously scanned card from the dropdown.)*
-3. Check the **Save To** folder (defaults to `Downloads`) and choose **PNG**, **JPG**, or **PDF**.
-4. Click **Extract Card Face** and keep the iPhone connected and unlocked until the right-hand **Extraction Progress** finishes (typically 10–30 seconds).
-5. View the extracted artwork in the right-hand preview, or click **Open File** / **Show in Folder**.
+1. 通过 **USB** 或已配对的 **Wi-Fi** 连接 iPhone，并保持手机**处于解锁状态**。
+2. 先点击**「开始扫描」**，再打开 iPhone **钱包**，点按要提取的卡片即可扫描到并自动填入 Hash（也可直接粘贴 Hash，或给卡片添加备注并点击「保存备注」）。
+3. 确认**「保存路径」**（默认系统下载目录）并选择导出格式（**PNG / JPG / PDF**）。
+4. 点击**「提取卡面照片」**，提取期间保持 iPhone 连接并解锁（通常需要 10–30 秒），右侧**「提取进度」**会实时显示当前步骤。
+5. 完成后可在右侧直接预览卡面，或点击**「打开文件」** / **「在文件夹中显示」**。
 
 > [!NOTE]
-> **How reading works & crash recovery:** AFC cannot read protected pass directories directly, so CardLift temporarily relocates the card asset into `/var/mobile/Media` via Books/AirTraffic sync, reads it over AFC, writes it back to the original Wallet folder, restores the Books snapshot, and cleans up the temporary copy.  
-> If the phone disconnects mid-way, **keep it connected and click Extract Card Face again** — CardLift reads its recovery journal (`%LOCALAPPDATA%\CardLift\pending-card-reads`) and automatically restores the original file first. Do not manually delete `/var/mobile/Media/airlift-recovered-*` or the journal.
+> **读取机制与断连恢复说明**：由于 AFC 无法直接访问受保护的钱包卡面目录，CardLift 会通过 Books / AirTraffic 同步将目标卡面临时搬运到 `/var/mobile/Media`，经 AFC 读取字节后再写回原目录、恢复 Books 快照并清理临时副本。  
+> 如果中途意外断开连接，请**保持 iPhone 连接并再次点击「提取卡面照片」**——程序会先读取恢复日志（`%LOCALAPPDATA%\CardLift\pending-card-reads`）自动把原文件还原。请勿手动删除 `/var/mobile/Media/airlift-recovered-*` 或恢复日志。
 
 ---
 
-## ⚠️ Troubleshooting & Driver Repair (If Nothing Works)
+## ⚠️ 故障排查与驱动修复（连不上 / 同步卡住时）
 
 > [!TIP]
-> **iPhone not detected, AirTraffic sync hangs, or extraction fails?**  
-> Corrupted or conflicting Apple USB drivers on Windows are the #1 root cause.
-> 1. Download and install **[3uTools](https://www.3u.com/)**.
-> 2. **Disconnect your iPhone** from your PC.
-> 3. In 3uTools, go to **Toolbox ➔ Repair Driver**.
-> 4. Click **Repair Now** and wait for the Apple driver reinstallation to finish.
-> 5. Reconnect your unlocked iPhone, tap **Trust**, and launch **CardLift**.
+> **识别不到 iPhone、AirTraffic 同步一直卡住，或提取失败？**  
+> Windows 上最常见的原因是 Apple USB 驱动损坏或冲突，按以下 5 步即可快速修复：
+> 1. 下载并安装 **[爱思助手 / 3uTools](https://www.3u.com/)**。
+> 2. **先拔掉电脑上的 iPhone**。
+> 3. 在工具里打开 **工具箱（Toolbox） ➔ 修复驱动（Repair Driver）**。
+> 4. 点击 **立即修复（Repair Now）**，等待 Apple 驱动重新安装完成。
+> 5. 重新插上已解锁的 iPhone，点击**「信任」**，然后重新打开 **CardLift**。
 
-Other common messages:
-- **Scan finds nothing:** Make sure the top status badge is green (**Ready**), the iPhone is unlocked, and you tap into the card inside **Apple Wallet**.
-- **“This card has no PNG artwork on device. Extract it as PDF instead.”** — Switch the format pill to **PDF**.
-- **“This card has no cardBackgroundCombined.pdf artwork...”** — Switch the format pill to **PNG** or **JPG**.
-- **PDF preview unavailable:** PDFs are not rendered in-app; click **Open File** to view them.
+其他常见提示：
+- **扫描没反应**：确认右上角状态胶囊为绿色**「就绪」**，保持 iPhone 解锁，并在钱包里实际点开卡片详情。
+- **提示设备无 PNG 卡面**：该卡片仅内置 PDF 资源，将格式切换为 **PDF** 重试即可。
+- **提示设备无 PDF 卡面**：该卡片仅内置 PNG 资源，将格式切换为 **PNG** 或 **JPG** 重试即可。
+- **PDF 无法预览**：应用内暂不渲染 PDF，点击**「打开文件」**用系统默认程序查看即可。
 
 ---
 
-## Building from Source
+## 从源码构建
 
-Prerequisites: [Rust toolchain](https://rustup.rs/) (stable).
+前置环境：[Rust 工具链](https://rustup.rs/)（stable）。
 
 ```powershell
 git clone https://github.com/AJRECHO/CardLift.git
@@ -115,9 +118,9 @@ cargo test
 cargo build --release
 ```
 
-The compiled binary is written to `target\release\CardLift.exe` (with `assets/cardlift.ico` embedded via `build.rs`).
+编译产物位于 `target\release\CardLift.exe`（`build.rs` 会自动嵌入 `assets/cardlift.ico` 文件图标）。
 
-To regenerate the icon assets (requires Pillow):
+重新生成 Logo 与图标（需要 Python Pillow）：
 
 ```powershell
 python assets/generate_logo.py
@@ -125,12 +128,12 @@ python assets/generate_logo.py
 
 ---
 
-## Credits & License
+## 致谢与许可证
 
-CardLift is released under the **MIT License** — see [`LICENSE`](LICENSE) and [`CREDITS.md`](CREDITS.md).
+本项目采用 **MIT 许可证** 开源，详见 [`LICENSE`](LICENSE) 与 [`CREDITS.md`](CREDITS.md)。
 
-- **[@Lumid-Off](https://github.com/Lumid-Off)** — [AirCard-Windows](https://github.com/Lumid-Off/AirCard-Windows) (MIT), from which the Apple device / AirTraffic / Airlift plumbing and syslog scanner were adapted.
-- **[@mak5er](https://github.com/mak5er)** — original AirCard macOS app and exploit research.
-- **[0xjohnny (@0xjohnnydev)](https://github.com/0xjohnnydev)** — [AirLift](https://github.com/0xjohnnydev/airlift) AirTraffic / ATAirlock sandbox escape and StreamingZip conduit.
+- **[@Lumid-Off](https://github.com/Lumid-Off)** — [AirCard-Windows](https://github.com/Lumid-Off/AirCard-Windows)（MIT），本项目改编了其 Apple 设备通信、AirTraffic/Airlift 通道与 syslog 卡片扫描底座。
+- **[@mak5er](https://github.com/mak5er)** — 原版 macOS AirCard 与相关研究。
+- **[0xjohnny (@0xjohnnydev)](https://github.com/0xjohnnydev)** — [AirLift](https://github.com/0xjohnnydev/airlift) AirTraffic / ATAirlock 同步通道研究。
 
-Not affiliated with Apple Inc. Use only on devices you own.
+本项目与 Apple Inc. 无任何关联，请仅用于个人自有设备。
