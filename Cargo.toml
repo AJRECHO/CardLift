@@ -1,0 +1,32 @@
+[package]
+name = "cardlift"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight Windows GUI to extract Apple Wallet card face artwork (PNG/JPG/PDF) from an iPhone without jailbreak"
+license = "MIT"
+
+[lib]
+name = "cardlift"
+path = "src/lib.rs"
+
+[[bin]]
+name = "CardLift"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+base64 = "0.23"
+eframe = { version = "0.33", default-features = true }
+egui = "0.33"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+libloading = "0.8"
+plist = "1"
+regex = "1"
+rfd = "0.17"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
