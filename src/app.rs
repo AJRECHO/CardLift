@@ -1334,17 +1334,7 @@ impl ExtractApp {
         let p = self.palette();
         card_frame(p).show(ui, |ui| {
             ui.set_min_width(ui.available_width());
-            ui.horizontal(|ui| {
-                panel_heading(ui, language.text("Extraction Progress"), p);
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    ui.label(
-                        egui::RichText::new(&self.status_msg)
-                            .strong()
-                            .size(12.5)
-                            .color(if self.extracting { p.accent } else { p.muted }),
-                    );
-                });
-            });
+            panel_heading(ui, language.text("Extraction Progress"), p);
             ui.add_space(8.0);
             let fraction = if self.progress_total == 0 {
                 0.0
@@ -1369,12 +1359,25 @@ impl ExtractApp {
                     }),
             );
             ui.add_space(6.0);
-            ui.label(
-                egui::RichText::new(language.text(
-                    "Keep the iPhone connected and unlocked during extraction (usually 10–30 seconds).",
-                ))
-                .size(12.0)
-                .color(p.faint),
+            ui.add(
+                egui::Label::new(
+                    egui::RichText::new(&self.status_msg)
+                        .strong()
+                        .size(12.5)
+                        .color(if self.extracting { p.accent } else { p.muted }),
+                )
+                .wrap(),
+            );
+            ui.add_space(3.0);
+            ui.add(
+                egui::Label::new(
+                    egui::RichText::new(language.text(
+                        "Keep the iPhone connected and unlocked during extraction (usually 10–30 seconds).",
+                    ))
+                    .size(12.0)
+                    .color(p.faint),
+                )
+                .wrap(),
             );
         });
     }
@@ -1646,6 +1649,7 @@ impl eframe::App for ExtractApp {
                                 egui::Layout::top_down(egui::Align::LEFT),
                                 |ui| {
                                     ui.set_min_width(column_w);
+                                    ui.set_max_width(column_w);
                                     self.device_panel(ui);
                                     ui.add_space(12.0);
                                     self.extract_panel(ui, ctx);
@@ -1657,6 +1661,7 @@ impl eframe::App for ExtractApp {
                                 egui::Layout::top_down(egui::Align::LEFT),
                                 |ui| {
                                     ui.set_min_width(column_w);
+                                    ui.set_max_width(column_w);
                                     self.progress_panel(ui);
                                     ui.add_space(12.0);
                                     self.preview_panel(ui);
